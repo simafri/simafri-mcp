@@ -32,7 +32,7 @@ and every version, restorable (`site_versions`, `site_version_restore`).
 `site_adoption_write`, `site_adoption_action`, `site_adoptions_reglages`.
 
 **VPS servers**: `vps_servers`, `vps_plans`, `vps_order`, `vps_power`, `vps_ssh_keys`,
-`vps_domains`, `vps_https_proxy`, restore points with `vps_restore_point`,
+`vps_domains`, `vps_https_proxy`, `vps_reinstall`, restore points with `vps_restore_point`,
 `vps_restore_point_list` and `vps_restore_point_rollback`, and the free VPS programs with
 `vps_free_apply`, `vps_free_status` and `vps_free_activate`.
 
@@ -44,12 +44,18 @@ and every version, restorable (`site_versions`, `site_version_restore`).
 `suite_storage_quote` and `suite_storage_buy`. The mail itself is served by the
 [Simafri Suite MCP server](https://github.com/simafri/simafri-suite-mcp).
 
+**Support**: `contact_support` writes to the Simafri team in the person's name,
+`list_support_threads` and `get_support_thread` read the threads and the team's answers.
+
 ## Design notes for agents
 
 - Writing never publishes: publishing, scheduling and trashing are separate gestures, recorded in
   the site log in the person's name. Nothing is erased, and every version can be restored.
 - A document is read again right before it is changed, and a change carries the version it was
   read at, so that nothing the person just wrote is overwritten.
+- Every tool carries `readOnlyHint` and `destructiveHint`, so your assistant knows when to ask before
+  it erases, cuts or replaces something. Reinstalling a server also asks for its name, confirmed by
+  the person.
 - Buying storage or a server issues a proforma for the account holder to pay: no tool charges
   anything.
 - Users are unlimited on a Simafri account: creating an email address costs nothing.
