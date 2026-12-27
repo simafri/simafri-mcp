@@ -1,6 +1,7 @@
 # Simafri MCP server
 
-Your Simafri account from your assistant: websites, VPS servers, email addresses and domains.
+Your Simafri account from your assistant: websites, applications, VPS servers, email addresses and
+domains.
 
 This is the official MCP server for a [Simafri](https://www.simafri.com/en/) account. It is hosted:
 there is nothing to install and no package to build. Point your MCP client at the endpoint below and
@@ -18,8 +19,8 @@ https://mcp.simafri.com/v1/mcp
 ## What your assistant can do
 
 A connection acts for the person who authorized it and reaches exactly what they see on screen:
-every person on the account works on its websites, and the account holder also runs its servers and
-its email addresses.
+every person on the account works on its websites, and the account holder also runs its
+applications, its servers and its email addresses.
 
 **Websites**: `site_list`, `site_show`, pages and posts with `site_documents`, `site_document`,
 `site_document_write` and `site_document_action` (publish, schedule, unpublish, trash), the menu
@@ -30,6 +31,16 @@ and every version, restorable (`site_versions`, `site_version_restore`).
 **Real estate listings and animals for adoption**, for the sites that carry them: `site_annonces`,
 `site_annonce_write`, `site_annonce_action`, `site_annonces_reglages`; `site_adoptions`,
 `site_adoption_write`, `site_adoption_action`, `site_adoptions_reglages`.
+
+**Applications** on [Secured App Hosting](https://www.simafri.com/en/app-hosting/), free and paid:
+`app_list` and `app_show`; the code and its publications with `app_source`, `app_publish`,
+`app_publications` and `app_settings`; `app_logs`, `app_restart` and environment variables
+(`app_variables`); databases (`app_database`), file access (`app_sftp`) and, for an application that
+has a control panel, its password (`app_panel_password`). Paid plans add workers (`app_workers`),
+scheduled tasks (`app_tasks`), a Redis-compatible cache (`app_cache`) and restore points
+(`app_restore_point`, `app_restore_point_list`, `app_restore_point_rollback`). Plans and orders:
+`app_plans`, `app_order`, `app_change_plan`. The free application: `app_free_request`,
+`app_free_confirm_email`, `app_check_dns`, `app_resume` and `app_delete`.
 
 **VPS servers**: `vps_servers`, `vps_plans`, `vps_order`, `vps_power`, `vps_ssh_keys`,
 `vps_domains`, `vps_https_proxy`, `vps_reinstall`, restore points with `vps_restore_point`,
@@ -54,10 +65,11 @@ and every version, restorable (`site_versions`, `site_version_restore`).
 - A document is read again right before it is changed, and a change carries the version it was
   read at, so that nothing the person just wrote is overwritten.
 - Every tool carries `readOnlyHint` and `destructiveHint`, so your assistant knows when to ask before
-  it erases, cuts or replaces something. Reinstalling a server also asks for its name, confirmed by
-  the person.
-- Buying storage or a server issues a proforma for the account holder to pay: no tool charges
-  anything.
+  it erases, cuts or replaces something. Reinstalling a server or deleting a free application also
+  asks for its name, confirmed by the person.
+- The value of an environment variable is never returned: a value replaced or removed is gone.
+- Buying storage, a server or an application plan issues a proforma for the account holder to pay:
+  no tool charges anything.
 - Users are unlimited on a Simafri account: creating an email address costs nothing.
 
 Documentation: [websites](https://docs.simafri.com/en/serenity/assistant-ia),
