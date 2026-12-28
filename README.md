@@ -46,7 +46,7 @@ subdomains for the same application (`app_addresses`) and restore points (`app_r
 **VPS servers**: `vps_servers`, `vps_plans`, `vps_order`, `vps_power`, `vps_ssh_keys`,
 `vps_domains`, `vps_https_proxy`, `vps_reinstall`, restore points with `vps_restore_point`,
 `vps_restore_point_list` and `vps_restore_point_rollback`, and the free VPS programs with
-`vps_free_apply`, `vps_free_status` and `vps_free_activate`.
+`vps_free_apply`, `vps_free_dossier`, `vps_free_status` and `vps_free_activate`.
 
 **Email addresses and domains** of [Simafri Suite](https://www.simafri.com/en/suite/):
 `suite_account`, `suite_domains`, `suite_domain_setup`, `suite_domain_verify`,
