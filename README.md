@@ -37,10 +37,11 @@ and every version, restorable (`site_versions`, `site_version_restore`).
 `app_publications` and `app_settings`; `app_logs`, `app_restart` and environment variables
 (`app_variables`); databases (`app_database`), file access (`app_sftp`) and, for an application that
 has a control panel, its password (`app_panel_password`). Paid plans add workers (`app_workers`),
-scheduled tasks (`app_tasks`), a Redis-compatible cache (`app_cache`) and restore points
-(`app_restore_point`, `app_restore_point_list`, `app_restore_point_rollback`). Plans and orders:
-`app_plans`, `app_order`, `app_change_plan`. The free application: `app_free_request`,
-`app_free_confirm_email`, `app_check_dns`, `app_resume` and `app_delete`.
+scheduled tasks (`app_tasks`), a Redis-compatible cache (`app_cache`), up to 50 domains and
+subdomains for the same application (`app_addresses`) and restore points (`app_restore_point`,
+`app_restore_point_list`, `app_restore_point_rollback`). Plans and orders: `app_plans`, `app_order`,
+`app_change_plan`. The free application: `app_free_request`, `app_free_confirm_email`,
+`app_check_dns`, `app_resume` and `app_delete`.
 
 **VPS servers**: `vps_servers`, `vps_plans`, `vps_order`, `vps_power`, `vps_ssh_keys`,
 `vps_domains`, `vps_https_proxy`, `vps_reinstall`, restore points with `vps_restore_point`,
